@@ -1,12 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Collatz-sejtés | Dark Mode</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>collats sejtés</h1>
-    
+    <div class="container">
+        <h1>Collatz-sejtés</h1>
+        <p class="subtitle">Adj meg egy pozitív egész számot a sorozat generálásához!</p>
+        
+        <div class="input-section">
+            <input type="number" id="startNumber" placeholder="Például: 27" min="1">
+            <button onclick="szamol()">Számítás</button>
+        </div>
+
+        <div id="resultArea" class="hidden">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="label">Lépések</span>
+                    <span id="stepCount" class="value">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="label">Csúcsérték</span>
+                    <span id="maxValue" class="value">0</span>
+                </div>
+            </div>
+            <div id="sequenceWrapper" class="sequence-container"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
 </body>
 </html>
