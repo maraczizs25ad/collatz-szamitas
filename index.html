@@ -3,33 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Collatz-sejtés | Dark Mode</title>
+    <title>Collatz-sejtés: A Kozmikus Számológép</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Collatz-sejtés</h1>
-        <p class="subtitle">Adj meg egy pozitív egész számot a sorozat generálásához!</p>
-        
-        <div class="input-section">
-            <input type="number" id="startNumber" placeholder="Például: 27" min="1">
-            <button onclick="szamol()">Számítás</button>
-        </div>
 
-        <div id="resultArea" class="hidden">
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <span class="label">Lépések</span>
-                    <span id="stepCount" class="value">0</span>
+    <header>
+        <h1>A Collatz-sejtés</h1>
+        <p>A matematika legveszélyesebb problémája</p>
+    </header>
+
+    <main>
+        <!-- Magyarázó rész -->
+        <section class="info-section">
+            <h2>Hogyan működik?</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>A Szabály</h3>
+                    <p>Válassz egy számot! Ha <strong>páros</strong>, oszd el 2-vel. Ha <strong>páratlan</strong>, szorozd meg 3-mal és adj hozzá 1-et.</p>
                 </div>
-                <div class="stat-card">
-                    <span class="label">Csúcsérték</span>
-                    <span id="maxValue" class="value">0</span>
+                <div class="card">
+                    <h3>A Sejtés</h3>
+                    <p>Lothar Collatz 1937-es feltevése szerint bármilyen pozitív egész számból indulsz ki, a végén mindig eljutsz az <strong>1-hez</strong>.</p>
+                </div>
+                <div class="card">
+                    <h3>A Történet</h3>
+                    <p>Más néven "3n+1 probléma". Bár egyszerűnek tűnik, a mai napig senki nem tudta matematikailag bebizonyítani.</p>
                 </div>
             </div>
-            <div id="sequenceWrapper" class="sequence-container"></div>
-        </div>
-    </div>
+        </section>
+
+        <!-- Számológép rész -->
+        <section class="calculator-box">
+            <h2>Próbáld ki te is!</h2>
+            <p>Írj be egy számot, és nézd meg az útját!</p>
+            <div class="input-container">
+                <input type="number" id="startNumber" placeholder="Pl. 27" min="1">
+                <button id="calcBtn">Futtatás</button>
+            </div>
+
+            <div id="result" class="hidden">
+                <div class="stats">
+                    <div><strong>Lépések:</strong> <span id="stepCount" class="highlight">0</span></div>
+                    <div><strong>Csúcsérték:</strong> <span id="maxValue" class="highlight">0</span></div>
+                </div>
+                <div id="sequence" class="sequence-box"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Matematikai Kalandok | Collatz Explorer</p>
+    </footer>
+
     <script src="script.js"></script>
 </body>
 </html>
